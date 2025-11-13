@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado por nos visitar :) - SkAI</title>
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="shortcut icon" href="favicon/SkAI_White.png" type="image/x-icon">
+</head>
+<body>
+    <p><span>Obrigado :)</span><br>por ter utilizado nossa<br>inteligência artificial</p>
+    <p class="sb">Esperamos de ❤️ que tenha gostado<br>de utilizar o nosso amado SkAI :)<br>Não se esqueça de receber uma coisa <br>⭐ <span class="span2">especial</span> em seu E-mail ⭐<br><span class="span2">Até a próxima!!</span></p>
+
+    <!-- Formulário -->
+    <form id="meuForm">
+        <div class="input-single">
+            <input type="text" class="input" id="nome" name="nome" required autocomplete="off">
+            <label for="nome">Digite seu nome aqui</label>
+        </div>
+
+        <div class="input-single">
+            <input type="email" class="input" id="email" name="email" required autocomplete="off">
+            <label for="email">Seu e-mail</label>
+        </div>
+
+        <button type="submit" class="system1">Enviar</button>
+    </form>
+
+    <!-- Status -->
+    <div id="status" style="margin-top:15px; font-weight:bold;"></div>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        // Inicializa EmailJS com a Public Key
+        emailjs.init("azDURjcyHJTjdLjye");
+
+        document.getElementById('meuForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+
+            // Variáveis enviadas para o template
+            const templateParams = {
+                nome: nome,
+                email: email
+            };
+
+            emailjs.send('service_6f7s3vc', 'template_jkps4ko', templateParams)
+                .then(function(response) {
+                    document.getElementById('status').innerText = "E-mail enviado com sucesso!";
+                    console.log('E-mail enviado!', response.status, response.text);
+                }, function(error) {
+                    document.getElementById('status').innerText = "Erro ao enviar o e-mail.";
+                    console.error('Erro:', error);
+                });
+        });
+    </script>
+</body>
+</html>
